@@ -21,7 +21,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    // browser extensions (e.g. Katalon) add attributes to <html> before hydration; only this element's attributes are ignored
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
